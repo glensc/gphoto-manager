@@ -1,2 +1,4 @@
 /.direnv
 /.idea
+/credentials.json
+/token.pickle
