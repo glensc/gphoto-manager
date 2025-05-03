@@ -14,4 +14,11 @@ repos:
       - id: check-vcs-permalinks
       - id: destroyed-symlinks
 
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.9.7
+    hooks:
+      - id: ruff
+        args: [ --fix ]
+      - id: ruff-format
+
 # vim:ts=2:sw=2:et
