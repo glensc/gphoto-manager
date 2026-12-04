@@ -21,6 +21,15 @@ Notes:
 - The project also has a `Pipfile`. `pipenv install` installs the same runtime
   dependencies from `Pipfile.lock`.
 
+## Dependencies
+
+Runtime dependencies are declared in two places and must stay in sync:
+
+- `pyproject.toml` under `[project] dependencies`
+- `Pipfile` under `[packages]`
+
+Dev tools (ruff, pre-commit) are not in the lockfile. Install them into your
+environment separately, for example `pip install ruff==0.9.7 pre-commit`.
 
 ## Git: setup pre-commit
 
