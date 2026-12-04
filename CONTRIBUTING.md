@@ -33,7 +33,7 @@ environment separately, for example `pip install ruff==0.9.7 pre-commit`.
 
 ## Git: setup pre-commit
 
-For convence this project uses [pre-commit] hooks:
+For convenience this project uses [pre-commit] hooks:
 
 ```
 brew install pre-commit
@@ -47,6 +47,9 @@ hooks):
 ```
 pre-commit run --all-files
 ```
+
+Hooks may rewrite files (ruff `--fix`, the formatter). If a run fails, check
+`git diff` before committing.
 
 You can update your hooks to the latest version automatically by running
 `pre-commit autoupdate`. By default, this will bring the hooks to the latest
