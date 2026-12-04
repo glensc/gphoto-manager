@@ -1,6 +1,6 @@
 from googleapiclient.discovery import build
 
-from AlbumService import AlbumService
+from .AlbumService import AlbumService
 
 
 class GoogleServices:
