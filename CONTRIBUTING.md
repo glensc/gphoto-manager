@@ -1,5 +1,26 @@
 # Contributing Guide
 
+## Development setup
+
+Requirements: Python 3.12 or newer.
+
+Create a virtual environment and install the project in editable mode, so
+changes under `src/` take effect without reinstalling:
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+pip install -e .
+```
+
+Notes:
+
+- `.envrc` uses [direnv] (`layout python3`). If you use direnv, allow it with
+  `direnv allow` and it will create and activate the environment for you.
+  Put local overrides in `.envrc.local`.
+- The project also has a `Pipfile`. `pipenv install` installs the same runtime
+  dependencies from `Pipfile.lock`.
+
 
 ## Git: setup pre-commit
 
@@ -23,3 +44,4 @@ You can update your hooks to the latest version automatically by running
 tag on the default branch.
 
 [pre-commit]: https://pre-commit.com/
+[direnv]: https://direnv.net/
