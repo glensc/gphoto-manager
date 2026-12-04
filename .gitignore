@@ -2,3 +2,7 @@
 /.idea
 /credentials.json
 /token.pickle
+/build
+/dist
+*.egg-info/
+__pycache__/
