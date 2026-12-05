@@ -15,8 +15,9 @@ pip install -e .
 
 Notes:
 
-- `.envrc` uses [direnv] (`layout python3`). If you use direnv, allow it with
-  `direnv allow` and it will create and activate the environment for you.
+- `.envrc` uses [direnv] (`layout python3`). direnv creates and activates its own
+  environment under `.direnv`, not `.venv`. If you use direnv, allow it with
+  `direnv allow`, then run `pip install -e .` in the activated environment.
   Put local overrides in `.envrc.local`.
 - The project also has a `Pipfile`. `pipenv install` installs the same runtime
   dependencies from `Pipfile.lock`.
