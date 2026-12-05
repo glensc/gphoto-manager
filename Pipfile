@@ -6,6 +6,8 @@ name = "pypi"
 [packages]
 google-api-python-client = "==2.169.0"
 google-auth-oauthlib = "==1.2.2"
+typer = ">=0.12,<1"
+rich = ">=13.7,<15"
 
 [dev-packages]
 
