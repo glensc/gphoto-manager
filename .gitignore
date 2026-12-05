@@ -2,6 +2,7 @@
 /.direnv
 /.envrc.local
 /.idea
+/.venv
 /build
 /credentials.json
 /dist
