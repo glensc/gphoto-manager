@@ -1,8 +1,10 @@
-/.direnv
-/.idea
-/credentials.json
-/token.pickle
-/build
-/dist
 *.egg-info/
+/.direnv
+/.envrc.local
+/.idea
+/.venv
+/build
+/credentials.json
+/dist
+/token.pickle
 __pycache__/
