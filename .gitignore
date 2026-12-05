@@ -1,5 +1,6 @@
 *.egg-info/
 /.direnv
+/.envrc.local
 /.idea
 /build
 /credentials.json
