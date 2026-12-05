@@ -15,6 +15,11 @@ dependencies = [
     "rich>=13.7,<15",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2,<9",
+]
+
 [project.scripts]
 gphoto-manager = "gphoto_manager.cli:app"
 
@@ -24,3 +29,7 @@ version = { attr = "gphoto_manager.__version__.__version__" }
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["gphoto_manager*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
