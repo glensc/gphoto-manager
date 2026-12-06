@@ -2,7 +2,7 @@
 
 ## Development setup
 
-Requirements: Python 3.12 or newer.
+Requirements: Python 3.11 or newer.
 
 Create a virtual environment and install the project in editable mode, so
 changes under `src/` take effect without reinstalling:
