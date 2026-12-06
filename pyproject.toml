@@ -11,7 +11,17 @@ requires-python = ">=3.12"
 dependencies = [
     "google-api-python-client==2.169.0",
     "google-auth-oauthlib==1.2.2",
+    "typer>=0.16,<1",
+    "rich>=13.7,<15",
 ]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2,<9",
+]
+
+[project.scripts]
+gphoto-manager = "gphoto_manager.cli:app"
 
 [tool.setuptools.dynamic]
 version = { attr = "gphoto_manager.__version__.__version__" }
@@ -19,3 +29,7 @@ version = { attr = "gphoto_manager.__version__.__version__" }
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["gphoto_manager*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
