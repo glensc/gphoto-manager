@@ -18,7 +18,7 @@ class CliContext:
     """State shared by the root command and its subcommands."""
 
     console: Console
-    verbose: bool
+    verbose: int
 
 
 def _version_callback(value: bool) -> bool:
@@ -42,9 +42,14 @@ def main(
         ),
     ] = False,
     verbose: Annotated[
-        bool,
-        typer.Option("-v", "--verbose", help="Enable verbose output."),
-    ] = False,
+        int,
+        typer.Option(
+            "-v",
+            "--verbose",
+            count=True,
+            help="Increase verbosity; repeat for more (-v, -vv, ...).",
+        ),
+    ] = 0,
 ) -> None:
     """Manage Google Photos."""
     ctx.obj = CliContext(console=Console(), verbose=verbose)
