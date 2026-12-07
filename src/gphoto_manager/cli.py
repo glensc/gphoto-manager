@@ -9,9 +9,9 @@ import typer
 from rich.console import Console
 
 from .__version__ import __version__
+from .takeout import app as takeout_app
 
 app = typer.Typer(no_args_is_help=True, help="Manage Google Photos")
-takeout_app = typer.Typer(no_args_is_help=True, help="Google Takeout import commands")
 app.add_typer(takeout_app, name="takeout")
 
 
