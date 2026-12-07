@@ -33,3 +33,14 @@ include = ["gphoto_manager*"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[tool.ruff.lint]
+# https://docs.astral.sh/ruff/linter/#rule-selection
+# https://docs.astral.sh/ruff/settings/#lint_extend-select
+extend-select = [
+    "I", # isort
+]
+
+[tool.ruff.lint.isort]
+# https://docs.astral.sh/ruff/settings/#lint_isort_required-imports
+required-imports = ["from __future__ import annotations"]

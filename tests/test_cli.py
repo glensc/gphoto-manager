@@ -1,7 +1,9 @@
+from __future__ import annotations
+
 from typer.testing import CliRunner
 
-from gphoto_manager.__version__ import __version__
 from gphoto_manager import cli
+from gphoto_manager.__version__ import __version__
 from gphoto_manager.cli import CliContext, app
 
 runner = CliRunner()

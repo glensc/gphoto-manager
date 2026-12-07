@@ -1,5 +1,7 @@
 """Command-line entry point for gphoto-manager."""
 
+from __future__ import annotations
+
 from dataclasses import dataclass
 from typing import Annotated
 
