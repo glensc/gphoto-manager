@@ -2,25 +2,17 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 from typing import Annotated
 
 import typer
 from rich.console import Console
 
 from .__version__ import __version__
+from .context import CliContext
+from .takeout import app as takeout_app
 
 app = typer.Typer(no_args_is_help=True, help="Manage Google Photos")
-takeout_app = typer.Typer(no_args_is_help=True, help="Google Takeout import commands")
 app.add_typer(takeout_app, name="takeout")
-
-
-@dataclass
-class CliContext:
-    """State shared by the root command and its subcommands."""
-
-    console: Console
-    verbose: int
 
 
 def _version_callback(value: bool) -> bool:
