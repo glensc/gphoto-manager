@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from googleapiclient.discovery import build
 
 from .AlbumService import AlbumService

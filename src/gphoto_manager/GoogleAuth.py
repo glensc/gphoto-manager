@@ -1,9 +1,11 @@
+from __future__ import annotations
+
+import os
+import pickle
 from functools import cached_property
 
-from google_auth_oauthlib.flow import InstalledAppFlow
 from google.auth.transport.requests import Request
-import pickle
-import os
+from google_auth_oauthlib.flow import InstalledAppFlow
 
 # If modifying these scopes, delete the file token.pickle.
 SCOPES = [
