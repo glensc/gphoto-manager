@@ -4,22 +4,11 @@ from __future__ import annotations
 
 import sqlite3
 from collections.abc import Callable
-from dataclasses import dataclass
 from pathlib import Path
 
 from ....errors import GphotoError
 from ..state import ScanState
-from .models import TakeoutScanner
-
-
-@dataclass(frozen=True)
-class FingerprintSummary:
-    """Counts collected while fingerprinting a Takeout tree."""
-
-    albums: int
-    files: int
-    hashed: int
-    cached: int
+from .models import FingerprintSummary, TakeoutScanner
 
 
 def fingerprint_takeout(
