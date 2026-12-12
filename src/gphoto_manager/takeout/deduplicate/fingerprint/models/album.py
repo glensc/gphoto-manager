@@ -30,5 +30,7 @@ class TakeoutAlbum:
         for directory, _, names in os.walk(self.path, onerror=onerror):
             for name in sorted(names):
                 path = Path(directory, name)
+                if path.is_symlink():
+                    continue
                 if path.is_file():
                     yield TakeoutFile(path)
