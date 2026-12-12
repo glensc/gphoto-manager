@@ -6,7 +6,7 @@ from typing import Annotated
 import typer
 
 from ...context import CliContext
-from ...errors import GphotoError
+from .errors import DeduplicateError
 from .fingerprint import fingerprint_takeout
 
 app = typer.Typer(no_args_is_help=True, help="Find duplicate Takeout files")
@@ -36,7 +36,7 @@ def fingerprint(
             if context and context.verbose
             else None,
         )
-    except GphotoError as exc:
+    except DeduplicateError as exc:
         typer.echo(f"Error: {exc}", err=True)
         raise typer.Exit(exc.exit_code) from None
     if context and context.verbose:
