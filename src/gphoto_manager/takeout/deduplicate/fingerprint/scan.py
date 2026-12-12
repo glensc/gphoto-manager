@@ -6,7 +6,7 @@ import sqlite3
 from collections.abc import Callable
 from pathlib import Path
 
-from ....errors import GphotoError
+from ..errors import FingerprintError
 from ..state import ScanState
 from .models import FingerprintSummary, TakeoutScanner
 
@@ -21,7 +21,7 @@ def fingerprint_takeout(
     db_path = db_path.resolve()
     scanner = TakeoutScanner(root)
     if db_path.is_relative_to(scanner.root):
-        raise GphotoError(f"Database path must not be inside ROOT: {db_path}")
+        raise FingerprintError.db_inside_root(db_path)
 
     albums = files = hashed = cached = 0
     try:
@@ -44,7 +44,7 @@ def fingerprint_takeout(
                     _report(progress, f"Hashed: {album.name}/{rel_path}")
             state.commit()
     except sqlite3.Error as exc:
-        raise GphotoError(f"Cannot use fingerprint database {db_path}: {exc}") from exc
+        raise FingerprintError.cannot_use_db(db_path, exc) from exc
 
     return FingerprintSummary(albums=albums, files=files, hashed=hashed, cached=cached)
 

@@ -9,7 +9,7 @@ import hashlib
 from dataclasses import dataclass
 from pathlib import Path
 
-from .....errors import GphotoError
+from ...errors import FingerprintError
 from ...state import FileIdentity
 
 CHUNK_SIZE = 1024 * 1024
@@ -28,9 +28,7 @@ class TakeoutFile:
         try:
             stat = self.path.stat()
         except OSError as exc:
-            raise GphotoError(
-                f"Cannot stat {self.path}: {exc.strerror or exc}"
-            ) from exc
+            raise FingerprintError.cannot_stat(self.path, exc) from exc
         return FileIdentity(stat.st_size, stat.st_mtime_ns, stat.st_dev, stat.st_ino)
 
     def sha256(self) -> str:
@@ -41,6 +39,4 @@ class TakeoutFile:
                     digest.update(chunk)
             return digest.hexdigest()
         except OSError as exc:
-            raise GphotoError(
-                f"Cannot read {self.path}: {exc.strerror or exc}"
-            ) from exc
+            raise FingerprintError.cannot_read(self.path, exc) from exc

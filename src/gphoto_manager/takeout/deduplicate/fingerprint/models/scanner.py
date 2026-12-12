@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from pathlib import Path
 
-from .....errors import GphotoError
+from ...errors import FingerprintError
 from .album import TakeoutAlbum
 
 
@@ -20,11 +20,9 @@ class TakeoutScanner:
         try:
             resolved = root.resolve(strict=True)
         except OSError as exc:
-            raise GphotoError(
-                f"Cannot access ROOT {root}: {exc.strerror or exc}"
-            ) from exc
+            raise FingerprintError.cannot_access_root(root, exc) from exc
         if not resolved.is_dir():
-            raise GphotoError(f"ROOT is not a directory: {resolved}")
+            raise FingerprintError.root_not_directory(resolved)
         return resolved
 
     def albums(self) -> Iterator[TakeoutAlbum]:
@@ -34,6 +32,4 @@ class TakeoutScanner:
                     continue
                 yield TakeoutAlbum(path)
         except OSError as exc:
-            raise GphotoError(
-                f"Cannot scan {exc.filename or self.root}: {exc.strerror or exc}"
-            ) from exc
+            raise FingerprintError.cannot_scan(exc.filename or self.root, exc) from exc

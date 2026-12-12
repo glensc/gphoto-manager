@@ -7,7 +7,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
-from .....errors import GphotoError
+from ...errors import FingerprintError
 from .file import TakeoutFile
 
 
@@ -23,9 +23,7 @@ class TakeoutAlbum:
 
     def files(self) -> Iterator[TakeoutFile]:
         def onerror(error: OSError) -> None:
-            raise GphotoError(
-                f"Cannot scan {error.filename}: {error.strerror or error}"
-            ) from error
+            raise FingerprintError.cannot_scan(error.filename, error) from error
 
         for directory, _, names in os.walk(self.path, onerror=onerror):
             for name in sorted(names):
