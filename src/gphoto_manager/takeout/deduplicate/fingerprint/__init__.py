@@ -1,3 +1,4 @@
 from __future__ import annotations
 
-from .scan import FingerprintSummary, fingerprint_takeout  # noqa: F401
+from .models import FingerprintSummary  # noqa: F401
+from .scan import fingerprint_takeout  # noqa: F401
