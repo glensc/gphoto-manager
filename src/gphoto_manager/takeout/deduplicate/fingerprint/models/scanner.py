@@ -30,7 +30,7 @@ class TakeoutScanner:
     def albums(self) -> Iterator[TakeoutAlbum]:
         try:
             for path in sorted(self.root.iterdir(), key=lambda p: p.name):
-                if not path.is_dir():
+                if path.is_symlink() or not path.is_dir():
                     continue
                 yield TakeoutAlbum(path)
         except OSError as exc:
