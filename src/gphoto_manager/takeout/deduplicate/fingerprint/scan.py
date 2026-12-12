@@ -37,11 +37,11 @@ def fingerprint_takeout(
     albums = files = hashed = cached = 0
     try:
         with ScanState(db_path) as state:
-            for album in scanner.albums(db_path):
+            for album in scanner.albums():
                 albums += 1
                 _report(progress, f"Scanning album: {album.name}")
                 album_id = state.album_id(album.name, album.path)
-                for file in album.files(db_path):
+                for file in album.files():
                     files += 1
                     rel_path = file.relative_to(album)
                     identity = file.identity()

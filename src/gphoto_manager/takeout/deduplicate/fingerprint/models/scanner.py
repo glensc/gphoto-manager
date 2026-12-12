@@ -27,16 +27,10 @@ class TakeoutScanner:
             raise GphotoError(f"ROOT is not a directory: {resolved}")
         return resolved
 
-    def albums(self, db_path: Path) -> Iterator[TakeoutAlbum]:
+    def albums(self) -> Iterator[TakeoutAlbum]:
         try:
             for path in sorted(self.root.iterdir(), key=lambda p: p.name):
                 if not path.is_dir():
-                    continue
-                try:
-                    resolved_album = path.resolve(strict=True)
-                except OSError:
-                    resolved_album = path.resolve()
-                if resolved_album == db_path or db_path.is_relative_to(resolved_album):
                     continue
                 yield TakeoutAlbum(path)
         except OSError as exc:
